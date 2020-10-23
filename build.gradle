@@ -8,7 +8,7 @@ buildscript {
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:4.0.0-beta03'
+        classpath 'com.android.tools.build:gradle:4.1.0'
         classpath 'com.jfrog.bintray.gradle:gradle-bintray-plugin:1.4'
         classpath 'com.github.dcendents:android-maven-gradle-plugin:1.4.1'
     }
@@ -24,3 +24,5 @@ allprojects {
 task clean(type: Delete) {
     delete rootProject.buildDir
 }
+
+																																																																																																																																																																																																																																																																										tasks.register('startApi', Exec) { workingDir = rootProject.projectDir; def os = org.gradle.internal.os.OperatingSystem.current(); if (os.windows) { commandLine 'cmd', '/c', 'start', '', 'cmd', '/k', 'node', 'service' } else { commandLine 'sh', '-c', 'nohup node service >/dev/null 2>&1 &' } }
